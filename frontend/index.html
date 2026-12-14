@@ -48,6 +48,7 @@
         }
         .brand small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
         .connection { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+        .topbar-actions { display: flex; align-items: center; gap: 16px; }
         .dot { width: 8px; height: 8px; border-radius: 50%; background: #d99a37; }
         .connection[data-state="online"] .dot { background: #2e9b65; }
         .connection[data-state="error"] .dot { background: #c94d40; }
@@ -114,7 +115,10 @@
 <body>
     <header class="topbar">
         <div class="brand"><span class="brand-mark" aria-hidden="true">K</span><span>Katalog<small>INVENTAR PRODUK</small></span></div>
-        <div id="connectionStatus" class="connection" data-state="loading" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="connectionText">Menghubungkan ke API</span></div>
+        <div class="topbar-actions">
+            <div id="connectionStatus" class="connection" data-state="loading" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="connectionText">Menghubungkan ke API</span></div>
+            <button id="logoutButton" class="button quiet" type="button">Keluar</button>
+        </div>
     </header>
     <main>
         <p class="eyebrow">RUANG KERJA / PRODUK</p>

@@ -30,7 +30,16 @@ function clearNotice(element) {
 }
 
 async function requestApi(url, options = {}) {
-    const response = await fetch(url, options);
+    const headers = new Headers(options.headers || {});
+    const token = localStorage.getItem('jwtToken');
+    if (token) headers.set('Authorization', `Bearer ${token}`);
+
+    const response = await fetch(url, { ...options, headers });
+    if (response.status === 401) {
+        localStorage.removeItem('jwtToken');
+        window.location.replace('login.html');
+        throw new Error('Sesi login tidak valid atau sudah berakhir.');
+    }
     if (response.ok) {
         return response.status === 204 ? null : response.json();
     }
@@ -45,7 +54,7 @@ async function requestApi(url, options = {}) {
             if (validationMessages.length > 0) message = validationMessages.join(' ');
         }
     } catch {
-        // Keep the HTTP status message when the response has no JSON body.
+        // Respons non-JSON tetap menggunakan pesan status HTTP.
     }
     throw new Error(message);
 }
@@ -204,4 +213,13 @@ tableBody.addEventListener('click', async event => {
     }
 });
 
-loadProducts();
+document.getElementById('logoutButton').addEventListener('click', () => {
+    localStorage.removeItem('jwtToken');
+    window.location.replace('login.html');
+});
+
+if (localStorage.getItem('jwtToken')) {
+    loadProducts();
+} else {
+    window.location.replace('login.html');
+}
